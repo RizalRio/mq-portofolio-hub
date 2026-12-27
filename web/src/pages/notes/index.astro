@@ -8,6 +8,8 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 
+const allTags = Array.from(new Set(notes.flatMap((note) => note.data.tags))).sort();
+
 function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
   if (status === 'Accepted') return 'accent';
   if (status === 'Proposed') return 'amber';
@@ -31,45 +33,188 @@ function formatIsoDate(date: Date): string {
   description="Kumpulan catatan engineering, keputusan arsitektur (ADR), dan essay."
 >
   <section class="max-w-[65ch]">
-    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">
-      Notes &amp; ADR
-    </h1>
-    <p class="mt-3 text-base leading-[1.7] text-text-muted">
-      Kumpulan catatan teknis, Architecture Decision Record (ADR), dan essay. Filter tipe/tag serta
-      halaman baca lengkap akan ditambahkan pada Milestone 2.
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">
+        Notes &amp; ADR
+      </h1>
+      <a
+        href="/rss.xml"
+        class="font-mono text-xs text-text-muted hover:text-accent transition-colors min-h-11 inline-flex items-center underline underline-offset-4 decoration-border-subtle hover:decoration-accent"
+      >
+        RSS Feed
+      </a>
+    </div>
+    <p class="mt-2 text-base leading-[1.7] text-text-muted">
+      Kumpulan catatan teknis, Architecture Decision Record (ADR), dan essay engineering.
     </p>
   </section>
 
-  <ul class="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
+  <div class="mt-6 space-y-3" role="region" aria-label="Filter catatan">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter berdasarkan tipe">
+      {
+        [
+          { value: 'all', label: 'All' },
+          { value: 'adr', label: 'ADR' },
+          { value: 'note', label: 'Note' },
+          { value: 'essay', label: 'Essay' },
+        ].map((item) => (
+          <button
+            type="button"
+            data-filter-type={item.value}
+            aria-pressed={item.value === 'all' ? 'true' : 'false'}
+            class="min-h-11 px-3.5 rounded-md border border-border-subtle bg-bg-surface text-sm font-medium text-text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-accent transition-colors"
+          >
+            {item.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {allTags.length > 0 && (
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter berdasarkan tag">
+        {allTags.map((tag) => (
+          <button
+            type="button"
+            data-filter-tag={tag}
+            aria-pressed="false"
+            class="min-h-11 px-2.5 rounded-md border border-border-subtle bg-transparent font-mono text-xs text-text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-accent transition-colors"
+          >
+            #{tag}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <ul id="notes-list" class="mt-6 divide-y divide-border-subtle border-y border-border-subtle">
     {
       notes.map((note) => (
-        <li class="py-5">
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <time
-              datetime={formatIsoDate(note.data.date)}
-              class="font-mono text-xs text-text-muted tabular-nums"
-            >
-              {formatIsoDate(note.data.date)}
-            </time>
-            <Badge label={noteTypeLabel(note.data.type)} variant="type" />
-            {note.data.type === 'adr' && note.data.adrId && note.data.adrStatus && (
-              <Badge
-                label={`${note.data.adrId} · ${note.data.adrStatus}`}
-                variant={adrBadgeVariant(note.data.adrStatus)}
-              />
+        <li
+          data-note-item
+          data-type={note.data.type}
+          data-tags={note.data.tags.join(',')}
+          class="py-5"
+        >
+          <a href={`/notes/${note.id}`} class="block group">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <time
+                datetime={formatIsoDate(note.data.date)}
+                class="font-mono text-xs text-text-muted tabular-nums"
+              >
+                {formatIsoDate(note.data.date)}
+              </time>
+              <Badge label={noteTypeLabel(note.data.type)} variant="type" />
+              {note.data.type === 'adr' && note.data.adrId && note.data.adrStatus && (
+                <Badge
+                  label={`${note.data.adrId} · ${note.data.adrStatus}`}
+                  variant={adrBadgeVariant(note.data.adrStatus)}
+                />
+              )}
+            </div>
+            <h2 class="text-base md:text-lg font-semibold text-text-primary group-hover:text-accent transition-colors leading-snug">
+              {note.data.title}
+            </h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-text-muted max-w-[65ch]">
+              {note.data.summary}
+            </p>
+            {note.data.tags.length > 0 && (
+              <p class="mt-2 font-mono text-xs text-text-muted">
+                {note.data.tags.map((tag) => `#${tag}`).join(' · ')}
+              </p>
             )}
-          </div>
-          <h2 class="text-base md:text-lg font-semibold text-text-primary leading-snug">
-            {note.data.title}
-          </h2>
-          <p class="mt-1.5 text-sm leading-relaxed text-text-muted max-w-[65ch]">
-            {note.data.summary}
-          </p>
-          <p class="mt-2 font-mono text-xs text-text-muted">
-            Status: Halaman baca lengkap hadir di Milestone 2.
-          </p>
+          </a>
         </li>
       ))
     }
   </ul>
+
+  <div
+    id="notes-empty"
+    hidden
+    aria-live="polite"
+    class="mt-6 rounded-lg border border-border-subtle bg-bg-surface p-6 text-center"
+  >
+    <p class="text-sm text-text-muted">Tidak ada catatan yang cocok dengan filter ini.</p>
+    <button
+      type="button"
+      id="notes-reset-btn"
+      class="mt-4 min-h-11 px-4 rounded-md border border-border-subtle bg-bg-primary text-sm font-medium text-text-primary hover:border-accent hover:text-accent transition-colors"
+    >
+      Reset filter
+    </button>
+  </div>
 </BaseLayout>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('li[data-note-item]'));
+  const typeButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('button[data-filter-type]'),
+  );
+  const tagButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('button[data-filter-tag]'),
+  );
+  const emptyState = document.querySelector<HTMLDivElement>('#notes-empty');
+  const resetBtn = document.querySelector<HTMLButtonElement>('#notes-reset-btn');
+  const validTypes = new Set(['all', 'adr', 'note', 'essay']);
+
+  const params = new URLSearchParams(window.location.search);
+  const initialType = params.get('type');
+  let activeType = initialType && validTypes.has(initialType) ? initialType : 'all';
+  let activeTag = params.get('tag') || '';
+
+  function applyFilters() {
+    let visibleCount = 0;
+
+    for (const item of items) {
+      const itemType = item.dataset.type ?? '';
+      const itemTags = (item.dataset.tags ?? '').split(',').filter(Boolean);
+      const matchType = activeType === 'all' || itemType === activeType;
+      const matchTag = !activeTag || itemTags.includes(activeTag);
+      const show = matchType && matchTag;
+      item.hidden = !show;
+      if (show) visibleCount += 1;
+    }
+
+    for (const btn of typeButtons) {
+      btn.setAttribute('aria-pressed', btn.dataset.filterType === activeType ? 'true' : 'false');
+    }
+
+    for (const btn of tagButtons) {
+      btn.setAttribute('aria-pressed', btn.dataset.filterTag === activeTag ? 'true' : 'false');
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    const nextParams = new URLSearchParams();
+    if (activeType !== 'all') nextParams.set('type', activeType);
+    if (activeTag) nextParams.set('tag', activeTag);
+    const query = nextParams.toString();
+    const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }
+
+  for (const btn of typeButtons) {
+    btn.addEventListener('click', () => {
+      activeType = btn.dataset.filterType ?? 'all';
+      applyFilters();
+    });
+  }
+
+  for (const btn of tagButtons) {
+    btn.addEventListener('click', () => {
+      const clicked = btn.dataset.filterTag ?? '';
+      activeTag = activeTag === clicked ? '' : clicked;
+      applyFilters();
+    });
+  }
+
+  resetBtn?.addEventListener('click', () => {
+    activeType = 'all';
+    activeTag = '';
+    applyFilters();
+  });
+
+  applyFilters();
+</script>

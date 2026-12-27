@@ -10,12 +10,17 @@ import { SITE } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title = `${SITE.name} | ${SITE.role}`,
   description = SITE.description,
+  ogType = 'website',
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const rssUrl = new URL('/rss.xml', Astro.site);
 ---
 
 <!doctype html>
@@ -36,7 +41,18 @@ const {
     <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.domain} Notes & ADR`}
+      href={rssUrl.href}
+    />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl.href} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>

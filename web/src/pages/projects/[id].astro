@@ -1,0 +1,176 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const allNotes = await getCollection('notes', ({ data }) => !data.draft);
+const relatedNoteEntries = allNotes
+  .filter((note) => project.data.relatedNotes.includes(note.id))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
+  if (status === 'Active Lead Scope') return 'accent';
+  if (status === 'Prototype') return 'amber';
+  return 'muted';
+}
+
+function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
+  if (status === 'Accepted') return 'accent';
+  if (status === 'Proposed') return 'amber';
+  if (status === 'Superseded') return 'superseded';
+  return 'muted';
+}
+
+function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
+  if (type === 'adr') return 'ADR';
+  if (type === 'note') return 'Note';
+  return 'Essay';
+}
+
+function formatIsoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout
+  title={`${project.data.title} | ${SITE.domain}`}
+  description={project.data.summary}
+  ogType="article"
+>
+  <article>
+    <a
+      href="/projects"
+      class="min-h-11 inline-flex items-center text-sm text-text-muted hover:text-accent transition-colors mb-4"
+    >
+      ← Semua Projects
+    </a>
+
+    <header class="pb-6 border-b border-border-subtle">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <Badge
+          label={project.data.status}
+          variant={projectBadgeVariant(project.data.status)}
+        />
+        <span class="font-mono text-xs text-text-muted">
+          {project.data.role} · {project.data.period}
+        </span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-primary leading-tight">
+        {project.data.title}
+      </h1>
+
+      <p class="mt-3 text-base leading-[1.7] text-text-muted max-w-[65ch]">
+        {project.data.summary}
+      </p>
+
+      {project.data.repoUrl && (
+        <div class="mt-4">
+          <a
+            href={project.data.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-11 px-4 rounded-md border border-border-subtle bg-bg-surface text-sm font-medium text-text-primary hover:border-accent hover:text-accent inline-flex items-center transition-colors"
+          >
+            Lihat Repository
+          </a>
+        </div>
+      )}
+    </header>
+
+    <section
+      aria-label="Batasan dan teknologi"
+      class="mt-6 bg-bg-surface border border-border-subtle rounded-lg p-5 grid gap-5 sm:grid-cols-2"
+    >
+      <div>
+        <h2 class="font-mono text-xs uppercase tracking-wider text-text-muted mb-2">
+          Constraints
+        </h2>
+        <ul class="space-y-1.5 text-sm text-text-primary list-disc pl-4">
+          {project.data.constraints.map((constraint) => (
+            <li>{constraint}</li>
+          ))}
+        </ul>
+      </div>
+
+      {project.data.stack.length > 0 && (
+        <div>
+          <h2 class="font-mono text-xs uppercase tracking-wider text-text-muted mb-2">
+            Stack &amp; Focus
+          </h2>
+          <div class="flex flex-wrap gap-1.5">
+            {project.data.stack.map((item) => (
+              <Badge label={item} variant="type" />
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    {project.id === 'webifylab-blueprint' && (
+      <figure class="mt-8">
+        <img
+          src="/diagrams/webifylab-architecture.svg"
+          width="760"
+          height="220"
+          loading="lazy"
+          alt="Diagram arsitektur monorepo WebifyLab: Next.js 16 Frontend ke Go 1.25 API berbasis Gin Clean Architecture dengan Stateless JWT, lalu ke PostgreSQL melalui GORM."
+          class="w-full h-auto rounded-lg border border-border-subtle"
+        />
+      </figure>
+    )}
+
+    <div class="prose mt-8">
+      <Content />
+    </div>
+
+    {relatedNoteEntries.length > 0 && (
+      <section aria-labelledby="related-notes-heading" class="mt-12 pt-8 border-t border-border-subtle">
+        <h2 id="related-notes-heading" class="text-lg font-semibold tracking-tight text-text-primary mb-4">
+          Related Notes &amp; ADR
+        </h2>
+        <ul class="divide-y divide-border-subtle border-y border-border-subtle">
+          {relatedNoteEntries.map((note) => (
+            <li>
+              <a
+                href={`/notes/${note.id}`}
+                class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 group min-h-11"
+              >
+                <time
+                  datetime={formatIsoDate(note.data.date)}
+                  class="font-mono text-xs text-text-muted tabular-nums shrink-0"
+                >
+                  {formatIsoDate(note.data.date)}
+                </time>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <Badge label={noteTypeLabel(note.data.type)} variant="type" />
+                  {note.data.type === 'adr' && note.data.adrId && note.data.adrStatus && (
+                    <Badge
+                      label={`${note.data.adrId} · ${note.data.adrStatus}`}
+                      variant={adrBadgeVariant(note.data.adrStatus)}
+                    />
+                  )}
+                </div>
+                <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors min-w-0">
+                  {note.data.title}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

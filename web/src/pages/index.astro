@@ -4,8 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Badge from '../components/Badge.astro';
 import { SITE } from '../data/site';
 
+const statusOrder: Record<string, number> = {
+  'Active Lead Scope': 0,
+  'Archived Blueprint': 1,
+  Prototype: 2,
+};
+
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured))
-  .sort((a, b) => a.data.status.localeCompare(b.data.status))
+  .sort((a, b) => (statusOrder[a.data.status] ?? 9) - (statusOrder[b.data.status] ?? 9))
   .slice(0, 3);
 
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
@@ -91,7 +97,7 @@ function formatIsoDate(date: Date): string {
           <article class="bg-bg-surface border border-border-subtle rounded-lg p-5 hover:border-accent transition-colors">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <h3 class="text-base font-semibold text-text-primary leading-snug">
-                <a href="/projects" class="hover:text-accent transition-colors">
+                <a href={`/projects/${project.id}`} class="hover:text-accent transition-colors">
                   {project.data.title}
                 </a>
               </h3>
@@ -103,9 +109,17 @@ function formatIsoDate(date: Date): string {
             <p class="mt-2.5 text-sm leading-relaxed text-text-muted max-w-[65ch]">
               {project.data.summary}
             </p>
-            <p class="mt-3 font-mono text-xs text-text-muted">
-              {project.data.role} · {project.data.period}
-            </p>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <p class="font-mono text-xs text-text-muted">
+                {project.data.role} · {project.data.period}
+              </p>
+              <a
+                href={`/projects/${project.id}`}
+                class="min-h-11 inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4"
+              >
+                Baca studi kasus
+              </a>
+            </div>
           </article>
         ))
       }
@@ -130,7 +144,7 @@ function formatIsoDate(date: Date): string {
         notes.map((note) => (
           <li>
             <a
-              href="/notes"
+              href={`/notes/${note.id}`}
               class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 group min-h-11"
             >
               <time
