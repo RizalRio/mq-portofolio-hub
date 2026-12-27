@@ -8,7 +8,14 @@ constraints:
   - "Sanitasi penuh: tanpa data peserta, skema database internal, kredensial, atau kode perusahaan"
   - "Fokus pada proses pengambilan keputusan, batas domain, tata kelola aset digital, dan keandalan operasional"
 stack: ["System Architecture", "Go & PHP/CI4", "Next.js & Flutter", "PostgreSQL", "Product & Tech Leadership"]
-relatedNotes: ["pragmatic-ai-engineering"]
+relatedNotes:
+  - "pragmatic-ai-engineering"
+  - "013-tikar-httponly-cookie-edge-proxy-auth"
+  - "014-tikar-storage-abstraction-redis-streams"
+  - "015-titian-monorepo-migration"
+  - "016-titian-ui-redesign-navy-institutional"
+  - "onet-data-pipeline-career-mapping"
+  - "migrasi-sso-lintas-portal"
 featured: true
 draft: false
 ---
