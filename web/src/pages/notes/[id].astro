@@ -1,0 +1,246 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  );
+
+  return notes.map((note, index) => ({
+    params: { id: note.id },
+    props: {
+      note,
+      newerNote: index > 0 ? notes[index - 1] : null,
+      olderNote: index < notes.length - 1 ? notes[index + 1] : null,
+    },
+  }));
+}
+
+const { note, newerNote, olderNote } = Astro.props;
+const { Content, headings } = await render(note);
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const wordCount = (note.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 200));
+
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+const relatedProject = projects.find(
+  (project) =>
+    project.data.relatedNotes.includes(note.id) ||
+    (note.data.project &&
+      project.data.title.toLowerCase().includes(note.data.project.toLowerCase())),
+);
+
+function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
+  if (status === 'Accepted') return 'accent';
+  if (status === 'Proposed') return 'amber';
+  if (status === 'Superseded') return 'superseded';
+  return 'muted';
+}
+
+function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
+  if (type === 'adr') return 'ADR';
+  if (type === 'note') return 'Note';
+  return 'Essay';
+}
+
+function formatIsoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout
+  title={`${note.data.title} | ${SITE.domain}`}
+  description={note.data.summary}
+  ogType="article"
+>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <article>
+    <a
+      href="/notes"
+      class="min-h-11 inline-flex items-center text-sm text-text-muted hover:text-accent transition-colors mb-4"
+    >
+      ← Semua Notes &amp; ADR
+    </a>
+
+    <header class="pb-6 border-b border-border-subtle">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <time
+          datetime={formatIsoDate(note.data.date)}
+          class="font-mono text-xs text-text-muted tabular-nums"
+        >
+          {formatIsoDate(note.data.date)}
+        </time>
+        <span class="font-mono text-xs text-text-muted tabular-nums">
+          ~{readingMinutes} menit baca
+        </span>
+        <Badge label={noteTypeLabel(note.data.type)} variant="type" />
+        {note.data.type === 'adr' && note.data.adrId && note.data.adrStatus && (
+          <Badge
+            label={`${note.data.adrId} · ${note.data.adrStatus}`}
+            variant={adrBadgeVariant(note.data.adrStatus)}
+          />
+        )}
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-primary leading-tight">
+        {note.data.title}
+      </h1>
+
+      <p class="mt-3 text-base leading-[1.7] text-text-muted max-w-[65ch]">
+        {note.data.summary}
+      </p>
+
+      {note.data.tags.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-2">
+          {note.data.tags.map((tag) => (
+            <a
+              href={`/notes?tag=${encodeURIComponent(tag)}`}
+              class="font-mono text-xs text-text-muted hover:text-accent transition-colors"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {tocHeadings.length >= 2 && (
+      <nav
+        aria-label="Daftar isi"
+        class="mt-6 bg-bg-surface border border-border-subtle rounded-lg p-4 max-w-[68ch]"
+      >
+        <p class="font-mono text-xs uppercase tracking-wider text-text-muted mb-2">
+          Daftar Isi
+        </p>
+        <ol class="space-y-1 text-sm list-decimal pl-5 text-text-muted">
+          {tocHeadings.map((heading) => (
+            <li class={heading.depth === 3 ? 'ml-3' : ''}>
+              <a
+                href={`#${heading.slug}`}
+                class="hover:text-accent transition-colors underline underline-offset-4 decoration-border-subtle hover:decoration-accent"
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <div class="prose mt-8">
+      <Content />
+    </div>
+
+    <span id="code-copy-status" aria-live="polite" class="sr-only"></span>
+
+    {relatedProject && (
+      <aside class="mt-12 pt-6 border-t border-border-subtle max-w-[68ch]">
+        <p class="font-mono text-xs uppercase tracking-wider text-text-muted mb-2">
+          Studi Kasus Terkait
+        </p>
+        <a
+          href={`/projects/${relatedProject.id}`}
+          class="min-h-11 inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4"
+        >
+          {relatedProject.data.title}
+        </a>
+      </aside>
+    )}
+
+    {(olderNote || newerNote) && (
+      <nav
+        aria-label="Navigasi catatan"
+        class="mt-10 pt-8 border-t border-border-subtle grid gap-4 sm:grid-cols-2 max-w-[68ch]"
+      >
+        {olderNote ? (
+          <a
+            href={`/notes/${olderNote.id}`}
+            class="bg-bg-surface border border-border-subtle rounded-lg p-4 hover:border-accent hover:-translate-y-0.5 transition-[border-color,transform] duration-150 flex flex-col gap-1"
+          >
+            <span class="font-mono text-xs text-text-muted">← Catatan Sebelumnya</span>
+            <span class="text-sm font-medium text-text-primary">{olderNote.data.title}</span>
+          </a>
+        ) : (
+          <div class="hidden sm:block" aria-hidden="true"></div>
+        )}
+
+        {newerNote && (
+          <a
+            href={`/notes/${newerNote.id}`}
+            class="bg-bg-surface border border-border-subtle rounded-lg p-4 hover:border-accent hover:-translate-y-0.5 transition-[border-color,transform] duration-150 flex flex-col gap-1 sm:text-right"
+          >
+            <span class="font-mono text-xs text-text-muted">Catatan Berikutnya →</span>
+            <span class="text-sm font-medium text-text-primary">{newerNote.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</BaseLayout>
+
+<script>
+  const statusEl = document.querySelector<HTMLSpanElement>('#code-copy-status');
+  const codeBlocks = document.querySelectorAll<HTMLPreElement>('.prose pre');
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below if clipboard API is denied.
+      }
+    }
+
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  for (const pre of codeBlocks) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block-wrapper';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Salin blok kode');
+
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const text = pre.textContent ?? '';
+      const ok = await copyText(text);
+      btn.textContent = ok ? 'Tersalin!' : 'Gagal';
+      if (statusEl) {
+        statusEl.textContent = ok ? 'Blok kode tersalin ke clipboard.' : 'Gagal menyalin kode.';
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = 'Copy';
+        if (statusEl) statusEl.textContent = '';
+      }, 2000);
+    });
+
+    wrapper.appendChild(btn);
+  }
+</script>

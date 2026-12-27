@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Contact | ${SITE.domain}`} description="Jalur kontak langsung Rizal Rio Andrian.">
+  <header class="pb-8 border-b border-border-subtle max-w-[65ch]">
+    <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">
+      <span class="inline-block w-5 h-px bg-accent shrink-0" aria-hidden="true"></span>
+      <span>Contact</span>
+    </p>
+    <h1 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight text-text-primary">Contact</h1>
+    <p class="mt-3 text-base leading-[1.7] text-text-primary">
+      Terbuka untuk diskusi seputar arsitektur sistem, kepemimpinan produk dan teknologi, maupun
+      peluang kolaborasi. Berbasis di {SITE.location}.
+    </p>
+  </header>
+
+  <ul class="mt-8 divide-y divide-border-subtle border-y border-border-subtle max-w-[65ch]">
+    <li class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <a
+        href={`mailto:${SITE.email}`}
+        class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 min-h-11 group"
+      >
+        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+          Email
+        </span>
+        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors break-all">
+          {SITE.email}
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="copy-email-btn"
+          data-email={SITE.email}
+          class="min-h-11 px-3.5 rounded-md border border-border-subtle bg-bg-surface text-xs font-mono font-medium text-text-primary hover:border-accent hover:text-accent transition-colors shrink-0"
+        >
+          Copy Email
+        </button>
+        <span id="copy-email-status" aria-live="polite" class="sr-only"></span>
+      </div>
+    </li>
+    <li>
+      <a
+        href={SITE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 min-h-11 group"
+      >
+        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+          LinkedIn
+        </span>
+        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors">
+          linkedin.com/in/rizal-rio-andrian
+        </span>
+      </a>
+    </li>
+    <li>
+      <a
+        href={SITE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 min-h-11 group"
+      >
+        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+          GitHub
+        </span>
+        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors">
+          github.com/RizalRio
+        </span>
+      </a>
+    </li>
+  </ul>
+</BaseLayout>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('#copy-email-btn');
+  const status = document.querySelector<HTMLSpanElement>('#copy-email-status');
+  let timer: number | undefined;
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below when clipboard permission is denied.
+      }
+    }
+
+    try {
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(input);
+      return copied;
+    } catch {
+      return false;
+    }
+  }
+
+  btn?.addEventListener('click', async () => {
+    const email = btn.dataset.email ?? '';
+    if (!email) return;
+
+    const ok = await copyText(email);
+    btn.textContent = ok ? 'Tersalin!' : 'Gagal menyalin';
+    if (status) {
+      status.textContent = ok
+        ? 'Alamat email tersalin ke clipboard.'
+        : 'Gagal menyalin email, silakan salin manual.';
+    }
+
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      btn.textContent = 'Copy Email';
+      if (status) status.textContent = '';
+    }, 2000);
+  });
+</script>

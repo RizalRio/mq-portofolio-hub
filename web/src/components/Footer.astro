@@ -1,0 +1,33 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="border-t border-border-subtle mt-auto">
+  <div class="max-w-3xl mx-auto px-5 md:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-text-muted">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <a
+        href={`mailto:${SITE.email}`}
+        class="min-h-11 min-w-11 inline-flex items-center hover:text-accent transition-colors"
+      >
+        Email
+      </a>
+      <a
+        href={SITE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-11 min-w-11 inline-flex items-center hover:text-accent transition-colors"
+      >
+        GitHub
+      </a>
+      <a
+        href={SITE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="min-h-11 min-w-11 inline-flex items-center hover:text-accent transition-colors"
+      >
+        LinkedIn
+      </a>
+    </div>
+    <p class="font-mono text-xs text-text-muted">{SITE.location}</p>
+  </div>
+</footer>

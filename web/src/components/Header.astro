@@ -1,0 +1,140 @@
+---
+import { SITE } from '../data/site';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="border-b border-border-subtle">
+  <div class="max-w-3xl mx-auto px-5 md:px-6 py-2.5 sm:py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1">
+    <a
+      href="/"
+      translate="no"
+      class="font-mono text-sm font-semibold tracking-tight text-text-primary hover:text-accent transition-colors min-h-11 inline-flex items-center shrink-0"
+    >
+      {SITE.domain}
+    </a>
+
+    <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1 sm:gap-2">
+      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-0.5 sm:gap-x-1 -ml-1.5 sm:ml-0">
+        {
+          SITE.nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'text-[13px] sm:text-sm px-1.5 sm:px-2.5 min-h-11 inline-flex items-center rounded-md transition-colors',
+                  active
+                    ? 'text-accent font-medium'
+                    : 'text-text-muted hover:text-text-primary',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="min-h-11 min-w-11 inline-flex items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary hover:border-accent hover:text-accent transition-colors shrink-0"
+      >
+        <span class="theme-when-light items-center justify-center">
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span class="sr-only">Aktifkan mode gelap</span>
+        </span>
+        <span class="theme-when-dark items-center justify-center">
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <span class="sr-only">Aktifkan mode terang</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const STORAGE_KEY = 'color-scheme';
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function readStored(): 'light' | 'dark' | null {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyMeta(value: 'light' | 'dark' | null) {
+    if (meta) {
+      meta.content = value ?? 'light dark';
+    }
+  }
+
+  toggle?.addEventListener('click', () => {
+    const stored = readStored();
+    const systemScheme = systemDark.matches ? 'dark' : 'light';
+    const current = stored ?? systemScheme;
+    const target = current === 'dark' ? 'light' : 'dark';
+    const next = target === systemScheme ? null : target;
+
+    try {
+      if (next === null) {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_KEY, next);
+      }
+    } catch {
+      // Storage unavailable; apply in-memory for this page view.
+    }
+
+    applyMeta(next === null ? null : target);
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      applyMeta(readStored());
+    }
+  });
+</script>
