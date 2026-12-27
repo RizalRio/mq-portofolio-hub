@@ -97,26 +97,91 @@ export const SITE = {
   capabilities: [
     {
       title: 'Analisis Sistem & Arsitektur',
-      items:
-        'SDLC, Requirement Gathering, Pemetaan Proses Bisnis, UML, ERD, Desain Database & Normalisasi, System Architecture.',
+      items: [
+        'SDLC',
+        'Requirement Gathering',
+        'Pemetaan Proses Bisnis',
+        'UML',
+        'ERD',
+        'Normalisasi Database',
+        'System Architecture',
+      ],
     },
     {
-      title: 'Pengembangan, Data & AI',
-      items:
-        'Golang, PHP (Laravel, CodeIgniter), Python, JavaScript/TypeScript (Next.js, React), Tailwind CSS, Flutter (Dart), PostgreSQL, MySQL, Generative AI, NLP, Document Intelligence.',
+      title: 'Back-End & Database',
+      items: [
+        'Golang',
+        'PHP (Laravel, CodeIgniter)',
+        'Python',
+        'RESTful API',
+        'PostgreSQL',
+        'MySQL',
+      ],
     },
     {
-      title: 'Kepemimpinan & Bahasa',
-      items:
-        'Technical Leadership, Tata Kelola Aset Digital, Code Review, QA, Mentoring, Kolaborasi Lintas Divisi. Bahasa Indonesia (Native), Bahasa Inggris (Professional Working).',
+      title: 'Front-End, Mobile & AI',
+      items: [
+        'TypeScript / JavaScript',
+        'Next.js & React',
+        'Tailwind CSS',
+        'Flutter (Dart)',
+        'Generative AI',
+        'NLP',
+        'Document Intelligence',
+      ],
     },
+    {
+      title: 'Kepemimpinan & Kolaborasi',
+      items: [
+        'Technical Leadership',
+        'Tata Kelola Aset Digital',
+        'Code Review',
+        'QA',
+        'Mentoring',
+        'Komunikasi Stakeholder',
+      ],
+    },
+  ],
+  languages: [
+    { name: 'Bahasa Indonesia', level: 'Native' },
+    { name: 'Bahasa Inggris', level: 'Professional Working' },
   ],
   certifications: [
     { name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', year: '2026' },
     { name: 'Membangun Aplikasi Gen AI dengan Microsoft Azure', issuer: 'Dicoding', year: '2026' },
+    {
+      name: 'Belajar Penerapan Data Science dengan Microsoft Fabric',
+      issuer: 'Dicoding',
+      year: '2026',
+    },
     { name: 'Belajar Machine Learning untuk Pemula', issuer: 'Dicoding', year: '2026' },
     { name: 'Fullstack Development', issuer: 'Gamelab Indonesia', year: '2025' },
+    {
+      name: 'Program Penguatan Kapasitas Organisasi Kemahasiswaan (PPK Ormawa)',
+      issuer: 'DIKTI',
+      year: '2024',
+    },
+  ],
+  moreCertifications: [
+    { name: 'Belajar Back-End Pemula dengan JavaScript', issuer: 'Dicoding', year: '2026' },
+    { name: 'Belajar Dasar AI', issuer: 'Dicoding', year: '2026' },
+    { name: 'Memulai Pemrograman dengan Python', issuer: 'Dicoding', year: '2026' },
+    { name: 'Belajar Fundamental Pemrosesan Data', issuer: 'Dicoding', year: '2026' },
+    { name: 'Belajar Dasar Manajemen Proyek', issuer: 'Dicoding', year: '2026' },
+    { name: 'Belajar Dasar Pemrograman JavaScript', issuer: 'Dicoding', year: '2025' },
+    { name: 'Laravel Framework v.2.0', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'Slim Medoo Twig', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'PHP dan MySQL', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'HTML, CSS, dan JavaScript', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'JavaScript dan jQuery', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'Bootstrap dan SASS', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'Belajar Dasar Git dengan GitHub', issuer: 'Dicoding', year: '2023' },
     { name: 'Belajar Dasar Structured Query Language (SQL)', issuer: 'Dicoding', year: '2023' },
+    {
+      name: 'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software',
+      issuer: 'Dicoding',
+      year: '2023',
+    },
   ],
   hobbiesIntro:
     'Di luar urusan arsitektur sistem dan baris kode, saya biasanya mengisi ulang energi lewat beberapa hal sederhana berikut:',

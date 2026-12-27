@@ -135,19 +135,67 @@ import { SITE } from '../data/site';
           Keahlian &amp; Bahasa
         </h2>
       </div>
-      <div class="grid gap-4 sm:grid-cols-3">
+      <div class="space-y-5 max-w-[68ch]">
         {SITE.capabilities.map((group) => (
-          <div class="bg-bg-surface border border-border-subtle rounded-lg p-4">
-            <h3 class="text-sm font-semibold text-text-primary">{group.title}</h3>
-            <p class="mt-2 text-sm text-text-muted leading-relaxed">{group.items}</p>
+          <div class="bg-bg-surface border border-border-subtle rounded-lg p-5">
+            <h3 class="text-sm font-semibold text-text-primary mb-3">{group.title}</h3>
+            <div class="flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <Badge label={skill} variant="type" />
+              ))}
+            </div>
           </div>
         ))}
       </div>
 
-      <div class="mt-8 max-w-[68ch]">
-        <h3 class="text-sm font-semibold text-text-primary mb-3">Sertifikasi Terkurasi</h3>
-        <ul class="divide-y divide-border-subtle border-y border-border-subtle">
-          {SITE.certifications.map((cert) => (
+      <div class="mt-6 max-w-[68ch]">
+        <h3 class="font-mono text-xs uppercase tracking-[0.08em] text-text-muted mb-3">
+          Bahasa
+        </h3>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {SITE.languages.map((lang) => (
+            <div class="bg-bg-surface border border-border-subtle rounded-lg px-4 py-3 flex items-baseline justify-between gap-2">
+              <span class="text-sm font-medium text-text-primary">{lang.name}</span>
+              <span class="font-mono text-xs text-text-muted shrink-0">{lang.level}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="certifications-heading" class="pt-12 border-t border-border-subtle max-w-[68ch]">
+      <div class="mb-6">
+        <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
+          05 / Certifications
+        </p>
+        <h2
+          id="certifications-heading"
+          class="mt-1.5 text-2xl font-semibold tracking-tight text-text-primary"
+        >
+          Sertifikasi
+        </h2>
+        <p class="mt-2 text-sm text-text-muted">
+          6 sorotan utama dari total {SITE.certifications.length + SITE.moreCertifications.length} sertifikat dan program yang tercatat di CV serta LinkedIn.
+        </p>
+      </div>
+
+      <ul class="divide-y divide-border-subtle border-y border-border-subtle">
+        {SITE.certifications.map((cert) => (
+          <li class="py-3.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <span class="text-sm font-medium text-text-primary">{cert.name}</span>
+            <span class="font-mono text-xs text-text-muted tabular-nums shrink-0">
+              {cert.issuer} · {cert.year}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <details class="mt-4">
+        <summary class="min-h-11 inline-flex items-center font-mono text-xs text-accent hover:underline underline-offset-4 select-none">
+          Lihat {SITE.moreCertifications.length} sertifikat lainnya (total {SITE.certifications.length + SITE.moreCertifications.length})
+        </summary>
+        <ul class="mt-2 divide-y divide-border-subtle border-y border-border-subtle">
+          {SITE.moreCertifications.map((cert) => (
             <li class="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
               <span class="text-sm text-text-primary">{cert.name}</span>
               <span class="font-mono text-xs text-text-muted tabular-nums shrink-0">
@@ -156,13 +204,13 @@ import { SITE } from '../data/site';
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     </section>
 
     <section aria-labelledby="now-heading" class="pt-12 border-t border-border-subtle max-w-[68ch]">
       <div class="mb-5">
         <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
-          05 / Now
+          06 / Now
         </p>
         <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="now-heading" class="text-2xl font-semibold tracking-tight text-text-primary">
@@ -187,7 +235,7 @@ import { SITE } from '../data/site';
 
     <section aria-labelledby="hobbies-heading" class="pt-12 border-t border-border-subtle max-w-[68ch]">
       <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
-        06 / Off-Screen
+        07 / Off-Screen
       </p>
       <h2 id="hobbies-heading" class="mt-1.5 text-2xl font-semibold tracking-tight text-text-primary">
         Di Luar Layar
