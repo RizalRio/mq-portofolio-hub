@@ -35,7 +35,7 @@ make dev      # Jalankan dev server Astro
 make build    # Build statis ke web/dist/
 make preview  # Preview hasil build produksi
 make sync     # Generate ulang tipe Astro Content Collections
-make clean                        # Hapus web/dist/ dan web/.astro/
+make clean                        # Hapus web/dist/
 make new-note TITLE="Judul"       # Buat draf note baru di web/src/content/notes/
 make new-adr TITLE="Judul"        # Buat draf ADR bernomor urut berikutnya
 make new-essay TITLE="Judul"      # Buat draf essay baru

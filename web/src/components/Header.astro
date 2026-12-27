@@ -18,8 +18,8 @@ function isActive(href: string): boolean {
       {SITE.domain}
     </a>
 
-    <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2">
-      <nav aria-label="Navigasi utama" class="flex items-center gap-0.5 sm:gap-2 -ml-2 sm:ml-0">
+    <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1 sm:gap-2">
+      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-x-0.5 sm:gap-x-1 -ml-1.5 sm:ml-0">
         {
           SITE.nav.map((item) => {
             const active = isActive(item.href);
@@ -28,7 +28,7 @@ function isActive(href: string): boolean {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'text-sm px-2 sm:px-2.5 min-h-11 inline-flex items-center rounded-md transition-colors',
+                  'text-[13px] sm:text-sm px-1.5 sm:px-2.5 min-h-11 inline-flex items-center rounded-md transition-colors',
                   active
                     ? 'text-accent font-medium'
                     : 'text-text-muted hover:text-text-primary',

@@ -11,12 +11,14 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
+  fullBleed?: boolean;
 }
 
 const {
   title = `${SITE.name} | ${SITE.role}`,
   description = SITE.description,
   ogType = 'website',
+  fullBleed = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -68,7 +70,10 @@ const ogImageUrl = new URL('/og-default.png', Astro.site);
   <body>
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     <Header />
-    <main id="main-content" class="max-w-3xl mx-auto px-5 md:px-6 py-10 md:py-14">
+    <main
+      id="main-content"
+      class={fullBleed ? 'w-full' : 'max-w-3xl mx-auto px-5 md:px-6 py-10 md:py-14'}
+    >
       <slot />
     </main>
     <Footer />

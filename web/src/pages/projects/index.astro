@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
+import { GITHUB_PROJECTS } from '../../data/github-projects';
 
 const statusOrder: Record<string, number> = {
   'Active Lead Scope': 0,
@@ -23,62 +24,153 @@ function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
 
 <BaseLayout
   title={`Projects | ${SITE.domain}`}
-  description="Daftar studi kasus terkurasi, arsip arsitektur, dan prototipe teknis."
+  description="Daftar studi kasus terkurasi, arsip arsitektur, prototipe teknis, dan proyek Web & Full-Stack publik di GitHub."
 >
-  <section class="max-w-[65ch]">
-    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">Projects</h1>
-    <p class="mt-3 text-base leading-[1.7] text-text-muted">
-      Kumpulan studi kasus terkurasi, arsip cetak biru arsitektur, dan prototipe teknis dengan
-      catatan batasan serta status operasional yang jujur.
+  <header class="pb-10 border-b border-border-subtle max-w-[65ch]">
+    <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">
+      <span class="inline-block w-5 h-px bg-accent shrink-0" aria-hidden="true"></span>
+      <span>Projects</span>
     </p>
+    <h1 class="mt-3 text-2xl md:text-3xl font-bold tracking-tight text-text-primary">
+      Studi Kasus &amp; Eksplorasi
+    </h1>
+    <p class="mt-3 text-base leading-[1.7] text-text-muted">
+      Kumpulan studi kasus terkurasi, arsip cetak biru arsitektur, dan proyek Web &amp; Full-Stack
+      publik di GitHub dengan status operasional yang jujur.
+    </p>
+  </header>
+
+  <section aria-labelledby="featured-projects-heading" class="pt-12">
+    <div class="mb-6">
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
+        01 / Featured Case Studies
+      </p>
+      <h2
+        id="featured-projects-heading"
+        class="mt-1.5 text-2xl font-semibold tracking-tight text-text-primary"
+      >
+        Featured Case Studies
+      </h2>
+    </div>
+
+    <div class="grid gap-5">
+      {
+        projects.map((project) => (
+          <article class="bg-bg-surface border border-border-subtle rounded-lg p-5 sm:p-6 hover:border-accent transition-colors">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h3 class="text-lg font-semibold text-text-primary leading-snug">
+                <a href={`/projects/${project.id}`} class="hover:text-accent transition-colors">
+                  {project.data.title}
+                </a>
+              </h3>
+              <Badge
+                label={project.data.status}
+                variant={projectBadgeVariant(project.data.status)}
+              />
+            </div>
+            <p class="mt-1 font-mono text-xs text-text-muted">
+              {project.data.role} · <span class="whitespace-nowrap">{project.data.period}</span>
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-text-primary max-w-[65ch]">
+              {project.data.summary}
+            </p>
+            <ul class="mt-3 space-y-1 text-sm text-text-muted list-disc pl-5">
+              {project.data.constraints.map((constraint) => (
+                <li>{constraint}</li>
+              ))}
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-4">
+              <a
+                href={`/projects/${project.id}`}
+                class="min-h-11 inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4"
+              >
+                Baca studi kasus
+              </a>
+              {project.data.repoUrl && (
+                <a
+                  href={project.data.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="min-h-11 inline-flex items-center text-sm text-text-muted hover:text-accent transition-colors"
+                >
+                  Repository
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
-  <div class="mt-8 grid gap-4">
-    {
-      projects.map((project) => (
-        <article class="bg-bg-surface border border-border-subtle rounded-lg p-5 hover:border-accent transition-colors">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <h2 class="text-lg font-semibold text-text-primary leading-snug">
-              <a href={`/projects/${project.id}`} class="hover:text-accent transition-colors">
-                {project.data.title}
-              </a>
-            </h2>
-            <Badge
-              label={project.data.status}
-              variant={projectBadgeVariant(project.data.status)}
-            />
-          </div>
-          <p class="mt-1 font-mono text-xs text-text-muted">
-            {project.data.role} · {project.data.period}
-          </p>
-          <p class="mt-3 text-sm leading-relaxed text-text-primary max-w-[65ch]">
-            {project.data.summary}
-          </p>
-          <ul class="mt-3 space-y-1 text-sm text-text-muted list-disc pl-5">
-            {project.data.constraints.map((constraint) => (
-              <li>{constraint}</li>
-            ))}
-          </ul>
-          <div class="mt-4 flex flex-wrap items-center gap-4">
-            <a
-              href={`/projects/${project.id}`}
-              class="min-h-11 inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4"
-            >
-              Baca studi kasus
-            </a>
-            {project.data.repoUrl && (
+  <section
+    aria-labelledby="more-projects-heading"
+    class="mt-16 pt-14 border-t border-border-subtle"
+  >
+    <div class="flex flex-wrap items-end justify-between gap-2 mb-2">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
+          02 / More on GitHub
+        </p>
+        <h2
+          id="more-projects-heading"
+          class="mt-1.5 text-2xl font-semibold tracking-tight text-text-primary"
+        >
+          More Projects on GitHub
+        </h2>
+      </div>
+      <a
+        href={`${SITE.github}?tab=repositories`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm text-text-muted hover:text-accent transition-colors min-h-11 inline-flex items-center whitespace-nowrap shrink-0"
+      >
+        Semua repositori
+      </a>
+    </div>
+    <p class="text-sm sm:text-[0.9375rem] leading-relaxed text-text-muted max-w-[65ch] mb-6">
+      Proyek web dan full-stack publik pilihan di GitHub untuk eksplorasi produk, otomasi alur
+      kerja, dan arsitektur aplikasi.
+    </p>
+
+    <ul class="divide-y divide-border-subtle border-y border-border-subtle">
+      {
+        GITHUB_PROJECTS.map((item) => (
+          <li class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-base font-semibold text-text-primary leading-snug">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-accent transition-colors"
+                >
+                  {item.name}
+                </a>
+              </h3>
               <a
-                href={project.data.repoUrl}
+                href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="min-h-11 inline-flex items-center text-sm text-text-muted hover:text-accent transition-colors"
+                class="min-h-11 inline-flex items-center font-mono text-xs text-accent hover:underline underline-offset-4 whitespace-nowrap shrink-0"
               >
-                Repository
+                GitHub
               </a>
-            )}
-          </div>
-        </article>
-      ))
-    }
-  </div>
+            </div>
+            <p class="font-mono text-xs text-text-muted break-all">
+              {item.repo} · {item.year}
+            </p>
+            <p class="mt-2.5 text-sm leading-relaxed text-text-primary max-w-[65ch]">
+              {item.summary}
+            </p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {item.stack.map((tech) => (
+                <Badge label={tech} variant="type" />
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </BaseLayout>

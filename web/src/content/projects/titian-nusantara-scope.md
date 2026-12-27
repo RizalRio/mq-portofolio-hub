@@ -1,13 +1,13 @@
 ---
 title: "Titian Nusantara: Product & Tech Lead Scope"
 role: "Product & Technology Lead"
-period: "2026 - Present"
+period: "2022 - Present"
 status: "Active Lead Scope"
-summary: "Abstraksi peran kepemimpinan produk dan teknis: menjaga keandalan sistem, menyelaraskan kebutuhan bisnis, dan mengelola trade-off arsitektur harian."
+summary: "Abstraksi peran dari Project Lead Developer (2022) hingga Product & Technology Lead di Titian Nusantara: menjaga keandalan sistem, arsitektur, dan delivery produk TIKES serta TIKAR."
 constraints:
-  - "Sanitasi penuh: tanpa data, skema, kredensial, atau kode internal perusahaan"
-  - "Fokus pada proses pengambilan keputusan, batas domain, dan keandalan operasional"
-stack: ["System Design", "Product Delivery", "Engineering Leadership"]
+  - "Sanitasi penuh: tanpa data peserta, skema database internal, kredensial, atau kode perusahaan"
+  - "Fokus pada proses pengambilan keputusan, batas domain, tata kelola aset digital, dan keandalan operasional"
+stack: ["System Architecture", "Go & PHP/CI4", "Next.js & Flutter", "PostgreSQL", "Product & Tech Leadership"]
 relatedNotes: ["pragmatic-ai-engineering"]
 featured: true
 draft: false
@@ -15,24 +15,24 @@ draft: false
 
 ## Context & Constraints
 
-Studi kasus ini mendokumentasikan abstraksi aman dari ruang lingkup kerja sebagai Product & Technology Lead. Sesuai prinsip kerahasiaan, tidak ada skema database internal, screenshot dashboard tertutup, URL layanan privat, maupun kode perusahaan yang dipublikasikan.
+Studi kasus ini mendokumentasikan abstraksi aman dari perjalanan peran saya di Titian Nusantara: dimulai sebagai **Project Lead Developer** (`Apr 2022 - Agu 2026`) untuk pengiriman 3 produk utama, lalu berlanjut sebagai **Product & Technology Lead** (`Sep 2026 - Sekarang`) yang mengawal strategi, tata kelola, dan pengembangan end-to-end **TIKES** (platform wellbeing & kesehatan mental) serta **TIKAR** (platform asesmen & karier).
 
-Tantangan utamanya berada di irisan produk dan engineering: menerjemahkan kebutuhan operasional tim menjadi spesifikasi teknis yang jelas, menjaga stabilitas fitur yang sudah berjalan, dan memutuskan kapan sebuah solusi cukup sederhana tanpa membangun abstraksi prematur.
+Sesuai prinsip kerahasiaan, halaman ini tidak mempublikasikan skema database internal, screenshot dashboard tertutup, URL layanan privat, data peserta, maupun kode sumber perusahaan.
 
 ## Key Architecture Decisions
 
 1. **Spesifikasi tertulis sebelum implementasi:**
-   Sebelum menulis kode atau mendelegasikan tugas, tujuan, batasan, dan kriteria selesai ditetapkan lebih dulu dalam dokumen singkat. Pendekatan ini mencegah revisi berulang akibat asumsi produk dan teknis yang tidak selaras.
-2. **Keputusan arsitektur berbasis trade-off nyata:**
-   Setiap pilihan teknis dievaluasi dari sisi biaya perawatan, risiko regresi, dan kemudahan tim memahami kode. Solusi yang lebih sederhana dan mudah di-debug diutamakan dibanding arsitektur yang terlihat canggih tetapi menambah beban operasional.
-3. **Penggunaan AI secara pragmatis dan terverifikasi:**
-   AI dipakai untuk mempercepat eksplorasi opsi, penyusunan draf, dan pemeriksaan kode rutin, sementara spesifikasi, review keamanan, serta verifikasi akhir tetap dipegang langsung oleh engineer. Refleksi alur kerja ini dibahas lebih lanjut pada catatan [Alur Kerja Product & Tech Lead di Era AI](/notes/pragmatic-ai-engineering).
+   Sebelum menulis kode atau mendelegasikan tugas lintas tim (psikologi, bisnis, operasional, dan teknologi), tujuan, alur pengguna, batasan, dan kriteria selesai diselaraskan lebih dulu dalam dokumen spesifikasi yang ringkas.
+2. **Pemilihan stack pragmatis sesuai karakter produk:**
+   Pengembangan mengandalkan fondasi yang jelas per fungsi: CodeIgniter 4 dan PostgreSQL untuk sistem asesmen terstruktur, REST API Golang dengan Next.js untuk portal dan CMS headless, serta Golang API dan Flutter/Dart untuk aplikasi lintas platform.
+3. **Tata kelola aset digital, QA, dan integrasi terkendali:**
+   Keamanan autentikasi, integrasi API eksternal (seperti SIAKAD), dokumentasi teknis, dan alur review/QA dijaga agar produk tetap siap untuk uji coba internal maupun pilot eksternal. Refleksi alur kerja harian dengan bantuan AI dibahas terpisah pada [Alur Kerja Product & Tech Lead di Era AI](/notes/pragmatic-ai-engineering).
 
 ## Outcomes & Known Gaps
 
 **Fokus dampak:**
-- Dokumentasi keputusan teknis dan batasan produk yang lebih konsisten saat koordinasi lintas peran.
-- Disiplin verifikasi sebelum rilis untuk menekan kejutan perilaku di lingkungan pengguna.
+- Pengiriman end-to-end produk utama dari tahap perancangan konsep hingga deployment dan pemeliharaan rutin.
+- Dokumentasi keputusan teknis, tata kelola aset digital (source code, database, server, domain), dan koordinasi lintas divisi yang lebih rapi.
 
 **Batasan catatan ini:**
-- Karena sifat informasi internal yang disanitasi, halaman ini tidak mencantumkan metrik bisnis atau angka teknis spesifik perusahaan.
+- Karena sifat informasi internal yang disanitasi, halaman ini sengaja tidak mencantumkan metrik bisnis atau angka performa sistem internal perusahaan.
