@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import { SITE } from '../../data/site';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) =>
+  a.data.status.localeCompare(b.data.status),
+);
+
+function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
+  if (status === 'Active Lead Scope') return 'accent';
+  if (status === 'Prototype') return 'amber';
+  return 'muted';
+}
+---
+
+<BaseLayout title={`Projects | ${SITE.domain}`} description="Daftar studi kasus terkurasi dan arsip arsitektur.">
+  <section class="max-w-[65ch]">
+    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">Projects</h1>
+    <p class="mt-3 text-base leading-[1.7] text-text-muted">
+      Daftar studi kasus terkurasi dan arsip cetak biru arsitektur. Halaman detail masing-masing proyek
+      akan ditambahkan pada Milestone 2.
+    </p>
+  </section>
+
+  <div class="mt-8 grid gap-4">
+    {
+      projects.map((project) => (
+        <article class="bg-bg-surface border border-border-subtle rounded-lg p-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h2 class="text-lg font-semibold text-text-primary leading-snug">
+              {project.data.title}
+            </h2>
+            <Badge
+              label={project.data.status}
+              variant={projectBadgeVariant(project.data.status)}
+            />
+          </div>
+          <p class="mt-1 font-mono text-xs text-text-muted">
+            {project.data.role} · {project.data.period}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-text-primary max-w-[65ch]">
+            {project.data.summary}
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-text-muted list-disc pl-5">
+            {project.data.constraints.map((constraint) => (
+              <li>{constraint}</li>
+            ))}
+          </ul>
+          <p class="mt-4 font-mono text-xs text-text-muted">
+            Status: Detail studi kasus hadir di Milestone 2.
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

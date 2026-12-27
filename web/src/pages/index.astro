@@ -1,11 +1,160 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/Badge.astro';
+import { SITE } from '../data/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured))
+  .sort((a, b) => a.data.status.localeCompare(b.data.status))
+  .slice(0, 3);
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 5);
+
+function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
+  if (status === 'Active Lead Scope') return 'accent';
+  if (status === 'Prototype') return 'amber';
+  return 'muted';
+}
+
+function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
+  if (status === 'Accepted') return 'accent';
+  if (status === 'Proposed') return 'amber';
+  if (status === 'Superseded') return 'superseded';
+  return 'muted';
+}
+
+function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
+  if (type === 'adr') return 'ADR';
+  if (type === 'note') return 'Note';
+  return 'Essay';
+}
+
+function formatIsoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title={`${SITE.name} | ${SITE.role}`} description={SITE.description}>
+  <section aria-labelledby="hero-heading" class="pb-12 md:pb-14 border-b border-border-subtle">
+    <h1
+      id="hero-heading"
+      class="text-3xl md:text-4xl font-bold tracking-tight text-text-primary leading-tight"
+    >
+      {SITE.name}
+    </h1>
+    <p class="mt-2 font-mono text-sm text-text-muted">
+      {SITE.role} · {SITE.location}
+    </p>
+    <p class="mt-5 max-w-[65ch] text-base md:text-[1.0625rem] leading-[1.7] text-text-primary">
+      {SITE.heroBio}
+    </p>
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a
+        href="/projects"
+        class="min-h-11 px-4 rounded-md bg-accent text-bg-primary text-sm font-medium inline-flex items-center hover:opacity-90 transition-opacity"
+      >
+        Lihat Projects
+      </a>
+      <a
+        href="/notes"
+        class="min-h-11 px-4 rounded-md border border-border-subtle bg-bg-surface text-text-primary text-sm font-medium inline-flex items-center hover:border-accent hover:text-accent transition-colors"
+      >
+        Baca Notes &amp; ADR
+      </a>
+      <a
+        href="/contact"
+        class="min-h-11 px-3 text-sm font-medium text-text-muted hover:text-accent inline-flex items-center transition-colors underline underline-offset-4 decoration-border-subtle hover:decoration-accent"
+      >
+        Hubungi Saya
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-work-heading" class="py-12 border-b border-border-subtle">
+    <div class="flex items-baseline justify-between gap-4 mb-6">
+      <h2 id="selected-work-heading" class="text-xl font-semibold tracking-tight text-text-primary">
+        Selected Work
+      </h2>
+      <a
+        href="/projects"
+        class="text-sm text-text-muted hover:text-accent transition-colors min-h-11 inline-flex items-center"
+      >
+        Semua proyek
+      </a>
+    </div>
+
+    <div class="grid gap-4">
+      {
+        projects.map((project) => (
+          <article class="bg-bg-surface border border-border-subtle rounded-lg p-5 hover:border-accent transition-colors">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h3 class="text-base font-semibold text-text-primary leading-snug">
+                <a href="/projects" class="hover:text-accent transition-colors">
+                  {project.data.title}
+                </a>
+              </h3>
+              <Badge
+                label={project.data.status}
+                variant={projectBadgeVariant(project.data.status)}
+              />
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-text-muted max-w-[65ch]">
+              {project.data.summary}
+            </p>
+            <p class="mt-3 font-mono text-xs text-text-muted">
+              {project.data.role} · {project.data.period}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="recent-notes-heading" class="pt-12">
+    <div class="flex items-baseline justify-between gap-4 mb-4">
+      <h2 id="recent-notes-heading" class="text-xl font-semibold tracking-tight text-text-primary">
+        Recent Notes &amp; ADR
+      </h2>
+      <a
+        href="/notes"
+        class="text-sm text-text-muted hover:text-accent transition-colors min-h-11 inline-flex items-center"
+      >
+        Semua catatan
+      </a>
+    </div>
+
+    <ul class="divide-y divide-border-subtle border-y border-border-subtle">
+      {
+        notes.map((note) => (
+          <li>
+            <a
+              href="/notes"
+              class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 group min-h-11"
+            >
+              <time
+                datetime={formatIsoDate(note.data.date)}
+                class="font-mono text-xs text-text-muted tabular-nums shrink-0"
+              >
+                {formatIsoDate(note.data.date)}
+              </time>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <Badge label={noteTypeLabel(note.data.type)} variant="type" />
+                {note.data.type === 'adr' && note.data.adrId && note.data.adrStatus && (
+                  <Badge
+                    label={`${note.data.adrId} · ${note.data.adrStatus}`}
+                    variant={adrBadgeVariant(note.data.adrStatus)}
+                  />
+                )}
+              </div>
+              <span class="text-sm md:text-[0.9375rem] font-medium text-text-primary group-hover:text-accent transition-colors min-w-0">
+                {note.data.title}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
