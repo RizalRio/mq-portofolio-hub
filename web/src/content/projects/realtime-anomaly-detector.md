@@ -9,7 +9,7 @@ constraints:
   - "Mencegah kebocoran memori (OOM) pada stream kontinu dengan sliding window 20 titik"
   - "Mitigasi false positive saat cold start sebelum window terisi cukup"
 stack: ["Go (Goroutines)", "gorilla/websocket", "Z-Score Sliding Window", "Vanilla JS + Chart.js"]
-relatedNotes: []
+relatedNotes: ["002-sliding-window-zscore-tanpa-ml"]
 repoUrl: "https://github.com/RizalRio/sq-anomaly-detector"
 featured: true
 draft: false
@@ -28,7 +28,7 @@ Kebutuhan dasarnya adalah memproses titik data yang masuk setiap detik, menjaga 
 2. **Sliding window tetap (20 data point):**
    Alih-alih menumpuk seluruh riwayat data di memori, rata-rata bergerak (*moving average*) dan standar deviasi dihitung hanya dari 20 titik terakhir. Pendekatan ini menjaga jejak memori tetap terkendali selama stream berjalan terus-menerus.
 3. **Deteksi Z-Score dengan mitigasi cold start:**
-   Evaluasi anomali baru aktif setelah jumlah data mencukupi. Titik data dengan nilai Z-Score melampaui ambang (misalnya `> 3.0` atau `< -3.0`) ditandai sebagai anomali dan disorot berbeda pada grafik real-time.
+   Evaluasi anomali baru aktif setelah jumlah data mencukupi. Titik data dengan nilai Z-Score melampaui ambang (misalnya `> 3.0` atau `< -3.0`) ditandai sebagai anomali dan disorot berbeda pada grafik real-time. Alasan dan trade-off keputusan ini dicatat pada [ADR-002](/notes/002-sliding-window-zscore-tanpa-ml).
 
 ## Outcomes & Known Gaps
 

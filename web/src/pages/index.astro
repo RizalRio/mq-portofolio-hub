@@ -126,7 +126,7 @@ function formatIsoDate(date: Date): string {
       </div>
 
       {leadProject && (
-        <article class="bg-bg-primary border border-border-subtle rounded-lg p-6 hover:border-accent transition-colors">
+        <article class="bg-bg-primary border border-border-subtle rounded-lg p-6 hover:border-accent hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="font-mono text-xs text-text-muted">Featured Scope</span>
             <Badge
@@ -155,7 +155,7 @@ function formatIsoDate(date: Date): string {
             </p>
             <a
               href={`/projects/${leadProject.id}`}
-              class="min-h-11 inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4"
+              class="min-h-11 inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4 ml-auto"
             >
               Baca studi kasus
             </a>
@@ -166,7 +166,7 @@ function formatIsoDate(date: Date): string {
       {otherProjects.length > 0 && (
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           {otherProjects.map((project) => (
-            <article class="bg-bg-primary border border-border-subtle rounded-lg p-5 flex flex-col hover:border-accent transition-colors">
+            <article class="bg-bg-primary border border-border-subtle rounded-lg p-5 flex flex-col hover:border-accent hover:-translate-y-0.5 transition-[border-color,transform] duration-150">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="font-mono text-xs text-text-muted">{project.data.period}</span>
                 <Badge

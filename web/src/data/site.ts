@@ -111,6 +111,13 @@ export const SITE = {
         'Technical Leadership, Tata Kelola Aset Digital, Code Review, QA, Mentoring, Kolaborasi Lintas Divisi. Bahasa Indonesia (Native), Bahasa Inggris (Professional Working).',
     },
   ],
+  certifications: [
+    { name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', year: '2026' },
+    { name: 'Membangun Aplikasi Gen AI dengan Microsoft Azure', issuer: 'Dicoding', year: '2026' },
+    { name: 'Belajar Machine Learning untuk Pemula', issuer: 'Dicoding', year: '2026' },
+    { name: 'Fullstack Development', issuer: 'Gamelab Indonesia', year: '2025' },
+    { name: 'Belajar Dasar Structured Query Language (SQL)', issuer: 'Dicoding', year: '2023' },
+  ],
   hobbiesIntro:
     'Di luar urusan arsitektur sistem dan baris kode, saya biasanya mengisi ulang energi lewat beberapa hal sederhana berikut:',
   hobbies: ['Musik', 'Film', 'Game', 'Komik', 'Berenang'],

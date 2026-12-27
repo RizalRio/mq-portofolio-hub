@@ -143,6 +143,20 @@ import { SITE } from '../data/site';
           </div>
         ))}
       </div>
+
+      <div class="mt-8 max-w-[68ch]">
+        <h3 class="text-sm font-semibold text-text-primary mb-3">Sertifikasi Terkurasi</h3>
+        <ul class="divide-y divide-border-subtle border-y border-border-subtle">
+          {SITE.certifications.map((cert) => (
+            <li class="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <span class="text-sm text-text-primary">{cert.name}</span>
+              <span class="font-mono text-xs text-text-muted tabular-nums shrink-0">
+                {cert.issuer} · {cert.year}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
 
     <section aria-labelledby="now-heading" class="pt-12 border-t border-border-subtle max-w-[68ch]">

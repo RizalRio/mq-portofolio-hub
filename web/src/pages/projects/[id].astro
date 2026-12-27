@@ -39,6 +39,19 @@ function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
   return 'Essay';
 }
 
+const diagrams: Record<string, { src: string; alt: string }> = {
+  'webifylab-blueprint': {
+    src: '/diagrams/webifylab-architecture.svg',
+    alt: 'Diagram arsitektur monorepo WebifyLab: Next.js 16 Frontend ke Go 1.25 API berbasis Gin Clean Architecture dengan Stateless JWT, lalu ke PostgreSQL melalui GORM.',
+  },
+  'realtime-anomaly-detector': {
+    src: '/diagrams/anomaly-detector-pipeline.svg',
+    alt: 'Diagram pipeline Real-Time Anomaly Detector: Go Goroutine ke Z-Score Processor dengan sliding window 20 titik, lalu melalui WebSocket ke klien browser Chart.js.',
+  },
+};
+
+const diagram = diagrams[project.id];
+
 function formatIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
@@ -119,14 +132,14 @@ function formatIsoDate(date: Date): string {
       )}
     </section>
 
-    {project.id === 'webifylab-blueprint' && (
+    {diagram && (
       <figure class="mt-8">
         <img
-          src="/diagrams/webifylab-architecture.svg"
+          src={diagram.src}
           width="760"
           height="220"
           loading="lazy"
-          alt="Diagram arsitektur monorepo WebifyLab: Next.js 16 Frontend ke Go 1.25 API berbasis Gin Clean Architecture dengan Stateless JWT, lalu ke PostgreSQL melalui GORM."
+          alt={diagram.alt}
           class="w-full h-auto rounded-lg border border-border-subtle"
         />
       </figure>
