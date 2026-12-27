@@ -15,4 +15,12 @@ export const SITE = {
     { label: 'Notes', href: '/notes' },
     { label: 'Contact', href: '/contact' },
   ],
+  now: {
+    updated: '2026-12-27',
+    items: [
+      'Memimpin arah produk dan keputusan teknis di Titian Nusantara.',
+      'Menyelesaikan rilis V1 satriapiningit.my.id sebagai personal hub dan engineering notebook statis.',
+      'Mendokumentasikan keputusan arsitektur (ADR) dan catatan praktis dari pekerjaan harian.',
+    ],
+  },
 } as const;

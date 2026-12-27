@@ -17,6 +17,9 @@ const { Content, headings } = await render(note);
 
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
+const wordCount = (note.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 200));
+
 const projects = await getCollection('projects', ({ data }) => !data.draft);
 const relatedProject = projects.find(
   (project) =>
@@ -64,6 +67,9 @@ function formatIsoDate(date: Date): string {
         >
           {formatIsoDate(note.data.date)}
         </time>
+        <span class="font-mono text-xs text-text-muted tabular-nums">
+          ~{readingMinutes} menit baca
+        </span>
         <Badge label={noteTypeLabel(note.data.type)} variant="type" />
         {note.data.type === 'adr' && note.data.adrId && note.data.adrStatus && (
           <Badge
