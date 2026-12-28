@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
 import { adrBadgeVariant, noteTypeLabel, formatIsoDate } from '../../utils/format';
+import { breadcrumbSchema, personSchema, techArticleSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
@@ -35,12 +36,55 @@ const relatedProject = projects.find(
     (note.data.project &&
       project.data.title.toLowerCase().includes(note.data.project.toLowerCase())),
 );
+
+const siteUrl = Astro.site!.href;
+const pageUrl = new URL(`/notes/${note.id}/`, Astro.site).href;
+const imageUrl = new URL('/og-default.png', Astro.site).href;
+const section = noteTypeLabel(note.data.type);
+const publishedTime = note.data.date.toISOString();
+const modifiedTime = note.data.updatedDate?.toISOString();
+const jsonLd = [
+  personSchema({
+    siteUrl,
+    name: SITE.name,
+    jobTitle: SITE.role,
+    worksFor: SITE.seo.worksFor,
+    alumniOf: SITE.seo.alumniOf,
+    location: SITE.location,
+    sameAs: [SITE.linkedin, SITE.github],
+    knowsAbout: SITE.seo.knowsAbout,
+  }),
+  techArticleSchema({
+    siteUrl,
+    url: pageUrl,
+    headline: note.data.title,
+    description: note.data.summary,
+    imageUrl,
+    datePublished: publishedTime,
+    dateModified: modifiedTime,
+    section,
+    keywords: note.data.tags,
+    wordCount,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: new URL('/', Astro.site).href },
+    { name: 'Notes & ADR', url: new URL('/notes/', Astro.site).href },
+    { name: note.data.title, url: pageUrl },
+  ]),
+];
 ---
 
 <BaseLayout
-  title={`${note.data.title} | ${SITE.domain}`}
+  title={`${note.data.title} | ${SITE.name}`}
   description={note.data.summary}
   ogType="article"
+  article={{
+    publishedTime,
+    modifiedTime,
+    section,
+    tags: note.data.tags,
+  }}
+  jsonLd={jsonLd}
 >
   <div class="reading-progress" aria-hidden="true"></div>
 

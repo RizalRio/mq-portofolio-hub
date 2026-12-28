@@ -2,12 +2,33 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Badge from '../components/Badge.astro';
 import { SITE } from '../data/site';
+import { breadcrumbSchema, personSchema, profilePageSchema } from '../utils/seo';
+
+const siteUrl = Astro.site!.href;
+const pageUrl = new URL('/about/', Astro.site).href;
+const pageTitle = `Tentang ${SITE.name} | ${SITE.role}`;
+const pageDescription =
+  'Profil, pengalaman kerja, pendidikan, keahlian, dan sertifikasi Rizal Rio Andrian.';
+const jsonLd = [
+  profilePageSchema(siteUrl, pageUrl, pageTitle, pageDescription),
+  personSchema({
+    siteUrl,
+    name: SITE.name,
+    jobTitle: SITE.role,
+    worksFor: SITE.seo.worksFor,
+    alumniOf: SITE.seo.alumniOf,
+    location: SITE.location,
+    sameAs: [SITE.linkedin, SITE.github],
+    knowsAbout: SITE.seo.knowsAbout,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: new URL('/', Astro.site).href },
+    { name: 'Tentang', url: pageUrl },
+  ]),
+];
 ---
 
-<BaseLayout
-  title={`Tentang | ${SITE.domain}`}
-  description="Profil, pengalaman kerja, pendidikan, keahlian, dan minat Rizal Rio Andrian."
->
+<BaseLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
   <article class="space-y-16">
     <header class="pb-12 border-b border-border-subtle max-w-[68ch]">
       <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">

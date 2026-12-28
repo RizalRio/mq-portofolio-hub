@@ -5,15 +5,22 @@ import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
 import { GITHUB_PROJECTS } from '../../data/github-projects';
 import { PROJECT_STATUS_ORDER, projectBadgeVariant } from '../../utils/format';
+import { breadcrumbSchema } from '../../utils/seo';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => (PROJECT_STATUS_ORDER[a.data.status] ?? 9) - (PROJECT_STATUS_ORDER[b.data.status] ?? 9),
 );
+
+const jsonLd = breadcrumbSchema([
+  { name: 'Beranda', url: new URL('/', Astro.site).href },
+  { name: 'Projects', url: new URL('/projects/', Astro.site).href },
+]);
 ---
 
 <BaseLayout
-  title={`Projects | ${SITE.domain}`}
+  title={`Projects & Studi Kasus | ${SITE.name}`}
   description="Daftar studi kasus terkurasi, arsip arsitektur, prototipe teknis, dan proyek Web & Full-Stack publik di GitHub."
+  jsonLd={jsonLd}
 >
   <header class="pb-10 border-b border-border-subtle max-w-[65ch]">
     <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">

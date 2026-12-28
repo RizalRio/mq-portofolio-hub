@@ -1,9 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
+import { breadcrumbSchema } from '../utils/seo';
+
+const jsonLd = breadcrumbSchema([
+  { name: 'Beranda', url: new URL('/', Astro.site).href },
+  { name: 'Contact', url: new URL('/contact/', Astro.site).href },
+]);
 ---
 
-<BaseLayout title={`Contact | ${SITE.domain}`} description="Jalur kontak langsung Rizal Rio Andrian.">
+<BaseLayout
+  title={`Kontak ${SITE.name} | ${SITE.domain}`}
+  description="Jalur kontak langsung Rizal Rio Andrian."
+  jsonLd={jsonLd}
+>
   <header class="pb-8 border-b border-border-subtle max-w-[65ch]">
     <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">
       <span class="inline-block w-5 h-px bg-accent shrink-0" aria-hidden="true"></span>

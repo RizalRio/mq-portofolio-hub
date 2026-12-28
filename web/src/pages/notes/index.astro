@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
 import { adrBadgeVariant, noteTypeLabel, formatIsoDate } from '../../utils/format';
+import { breadcrumbSchema } from '../../utils/seo';
 
 const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -29,11 +30,17 @@ const extraTags = sortedByCount
   .map(([tag]) => tag)
   .filter((tag) => !topTagSet.has(tag))
   .sort((a, b) => a.localeCompare(b));
+
+const jsonLd = breadcrumbSchema([
+  { name: 'Beranda', url: new URL('/', Astro.site).href },
+  { name: 'Notes & ADR', url: new URL('/notes/', Astro.site).href },
+]);
 ---
 
 <BaseLayout
-  title={`Notes & ADR | ${SITE.domain}`}
+  title={`Notes & ADR | ${SITE.name}`}
   description="Kumpulan catatan engineering, keputusan arsitektur (ADR), dan essay."
+  jsonLd={jsonLd}
 >
   <header class="pb-8 border-b border-border-subtle max-w-[65ch]">
     <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">

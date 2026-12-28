@@ -10,6 +10,7 @@ import {
   noteTypeLabel,
   formatIsoDate,
 } from '../utils/format';
+import { personSchema, websiteSchema } from '../utils/seo';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured))
   .sort((a, b) => (PROJECT_STATUS_ORDER[a.data.status] ?? 9) - (PROJECT_STATUS_ORDER[b.data.status] ?? 9))
@@ -20,9 +21,29 @@ const [leadProject, ...otherProjects] = projects;
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 5);
+
+const siteUrl = Astro.site!.href;
+const jsonLd = [
+  websiteSchema(siteUrl, SITE.name, SITE.domain, SITE.description),
+  personSchema({
+    siteUrl,
+    name: SITE.name,
+    jobTitle: SITE.role,
+    worksFor: SITE.seo.worksFor,
+    alumniOf: SITE.seo.alumniOf,
+    location: SITE.location,
+    sameAs: [SITE.linkedin, SITE.github],
+    knowsAbout: SITE.seo.knowsAbout,
+  }),
+];
 ---
 
-<BaseLayout title={`${SITE.name} | ${SITE.role}`} description={SITE.description} fullBleed>
+<BaseLayout
+  title={`${SITE.name} | ${SITE.role}`}
+  description={SITE.description}
+  fullBleed
+  jsonLd={jsonLd}
+>
   <section aria-labelledby="hero-heading" class="py-14 md:py-20">
     <div class="max-w-3xl mx-auto px-5 md:px-6">
       <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent flex items-center gap-2.5">

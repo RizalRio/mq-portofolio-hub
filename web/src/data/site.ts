@@ -9,7 +9,20 @@ export const SITE = {
   github: 'https://github.com/RizalRio',
   linkedin: 'https://www.linkedin.com/in/rizal-rio-andrian',
   description:
-    'Personal hub, portofolio studi kasus terkurasi, dan engineering notebook milik Rizal Rio Andrian.',
+    'Personal hub Rizal Rio Andrian (Product & Technology Lead): portofolio studi kasus arsitektur sistem, catatan engineering, dan ADR.',
+  seo: {
+    worksFor: 'PT Titian Transformasi Nusantara',
+    alumniOf: 'Universitas Mercu Buana Yogyakarta',
+    knowsAbout: [
+      'System Architecture',
+      'Product & Technology Leadership',
+      'Software Engineering',
+      'Golang',
+      'PostgreSQL',
+      'TypeScript',
+      'Architecture Decision Records',
+    ],
+  },
   heroBio:
     'Membantu tim membangun produk digital yang andal, hemat biaya, dan mudah dirawat. Di sini saya mendokumentasikan studi kasus terkurasi, keputusan arsitektur (ADR), dan catatan engineering dari pekerjaan sehari-hari.',
   nav: [

@@ -9,6 +9,7 @@ import {
   noteTypeLabel,
   formatIsoDate,
 } from '../../utils/format';
+import { breadcrumbSchema, personSchema, techArticleSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -38,12 +39,43 @@ const diagrams: Record<string, { src: string; alt: string }> = {
 };
 
 const diagram = diagrams[project.id];
+const siteUrl = Astro.site!.href;
+const pageUrl = new URL(`/projects/${project.id}/`, Astro.site).href;
+const imageUrl = new URL('/og-default.png', Astro.site).href;
+const jsonLd = [
+  personSchema({
+    siteUrl,
+    name: SITE.name,
+    jobTitle: SITE.role,
+    worksFor: SITE.seo.worksFor,
+    alumniOf: SITE.seo.alumniOf,
+    location: SITE.location,
+    sameAs: [SITE.linkedin, SITE.github],
+    knowsAbout: SITE.seo.knowsAbout,
+  }),
+  techArticleSchema({
+    siteUrl,
+    url: pageUrl,
+    headline: project.data.title,
+    description: project.data.summary,
+    imageUrl,
+    section: 'Case Study',
+    keywords: project.data.stack,
+  }),
+  breadcrumbSchema([
+    { name: 'Beranda', url: new URL('/', Astro.site).href },
+    { name: 'Projects', url: new URL('/projects/', Astro.site).href },
+    { name: project.data.title, url: pageUrl },
+  ]),
+];
 ---
 
 <BaseLayout
-  title={`${project.data.title} | ${SITE.domain}`}
+  title={`${project.data.title} | ${SITE.name}`}
   description={project.data.summary}
   ogType="article"
+  article={{ section: 'Case Study', tags: project.data.stack }}
+  jsonLd={jsonLd}
 >
   <article>
     <a
