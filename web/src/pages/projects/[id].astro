@@ -3,6 +3,12 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
+import {
+  projectBadgeVariant,
+  adrBadgeVariant,
+  noteTypeLabel,
+  formatIsoDate,
+} from '../../utils/format';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -20,25 +26,6 @@ const relatedNoteEntries = allNotes
   .filter((note) => project.data.relatedNotes.includes(note.id))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
-  if (status === 'Active Lead Scope') return 'accent';
-  if (status === 'Prototype') return 'amber';
-  return 'muted';
-}
-
-function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
-  if (status === 'Accepted') return 'accent';
-  if (status === 'Proposed') return 'amber';
-  if (status === 'Superseded') return 'superseded';
-  return 'muted';
-}
-
-function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
-  if (type === 'adr') return 'ADR';
-  if (type === 'note') return 'Note';
-  return 'Essay';
-}
-
 const diagrams: Record<string, { src: string; alt: string }> = {
   'webifylab-blueprint': {
     src: '/diagrams/webifylab-architecture.svg',
@@ -51,10 +38,6 @@ const diagrams: Record<string, { src: string; alt: string }> = {
 };
 
 const diagram = diagrams[project.id];
-
-function formatIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
 ---
 
 <BaseLayout

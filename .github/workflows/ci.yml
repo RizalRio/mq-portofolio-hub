@@ -30,3 +30,6 @@ jobs:
 
       - name: Build static site
         run: npm --prefix web run build
+
+      - name: Smoke test content generator
+        run: node scripts/new-content.mjs --type adr --title "CI Smoke Test" --dry-run

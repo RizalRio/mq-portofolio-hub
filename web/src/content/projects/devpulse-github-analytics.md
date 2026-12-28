@@ -9,7 +9,7 @@ constraints:
   - "Export kartu PNG harus mendukung warna CSS modern (oklch/lab) dari Tailwind"
   - "Menghormati batas rate limit GitHub API baik dengan maupun tanpa token"
 stack: ["FastAPI", "Python", "Google Gemini API", "Next.js", "Tailwind CSS", "html-to-image"]
-relatedNotes: []
+relatedNotes: ["sanitasi-output-llm-dan-ocr-backend"]
 repoUrl: "https://github.com/RizalRio/sq-devpulse"
 featured: false
 draft: false

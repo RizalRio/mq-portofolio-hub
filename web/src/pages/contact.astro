@@ -16,13 +16,13 @@ import { SITE } from '../data/site';
     </p>
   </header>
 
-  <ul class="mt-8 divide-y divide-border-subtle border-y border-border-subtle max-w-[65ch]">
-    <li class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+  <ul class="divide-y divide-border-subtle max-w-[65ch]">
+    <li class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <a
         href={`mailto:${SITE.email}`}
-        class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 min-h-11 group"
+        class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 min-h-11 justify-center group"
       >
-        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+        <span class="sm:w-24 shrink-0 text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
           Email
         </span>
         <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors break-all">
@@ -35,7 +35,7 @@ import { SITE } from '../data/site';
           type="button"
           id="copy-email-btn"
           data-email={SITE.email}
-          class="min-h-11 px-3.5 rounded-md border border-border-subtle bg-bg-surface text-xs font-mono font-medium text-text-primary hover:border-accent hover:text-accent transition-colors shrink-0"
+          class="min-h-11 px-3.5 rounded-md bg-[var(--accent-soft)] text-xs font-mono font-medium text-accent hover:bg-accent hover:text-bg-primary active:opacity-90 transition-colors shrink-0"
         >
           Copy Email
         </button>
@@ -47,12 +47,12 @@ import { SITE } from '../data/site';
         href={SITE.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 min-h-11 group"
+        class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 min-h-11 group"
       >
-        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+        <span class="sm:w-24 shrink-0 text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
           LinkedIn
         </span>
-        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors">
+        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors break-all">
           linkedin.com/in/rizal-rio-andrian
         </span>
       </a>
@@ -62,12 +62,12 @@ import { SITE } from '../data/site';
         href={SITE.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 min-h-11 group"
+        class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 min-h-11 group"
       >
-        <span class="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+        <span class="sm:w-24 shrink-0 text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
           GitHub
         </span>
-        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors">
+        <span class="font-mono text-xs sm:text-sm text-text-muted group-hover:text-accent transition-colors break-all">
           github.com/RizalRio
         </span>
       </a>
@@ -76,35 +76,11 @@ import { SITE } from '../data/site';
 </BaseLayout>
 
 <script>
+  import { copyText } from '../utils/clipboard';
+
   const btn = document.querySelector<HTMLButtonElement>('#copy-email-btn');
   const status = document.querySelector<HTMLSpanElement>('#copy-email-status');
   let timer: number | undefined;
-
-  async function copyText(text: string): Promise<boolean> {
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        // Fallback below when clipboard permission is denied.
-      }
-    }
-
-    try {
-      const input = document.createElement('textarea');
-      input.value = text;
-      input.setAttribute('readonly', '');
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      const copied = document.execCommand('copy');
-      document.body.removeChild(input);
-      return copied;
-    } catch {
-      return false;
-    }
-  }
 
   btn?.addEventListener('click', async () => {
     const email = btn.dataset.email ?? '';

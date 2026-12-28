@@ -3,15 +3,16 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Badge from '../components/Badge.astro';
 import { SITE } from '../data/site';
-
-const statusOrder: Record<string, number> = {
-  'Active Lead Scope': 0,
-  'Archived Blueprint': 1,
-  Prototype: 2,
-};
+import {
+  PROJECT_STATUS_ORDER,
+  projectBadgeVariant,
+  adrBadgeVariant,
+  noteTypeLabel,
+  formatIsoDate,
+} from '../utils/format';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured))
-  .sort((a, b) => (statusOrder[a.data.status] ?? 9) - (statusOrder[b.data.status] ?? 9))
+  .sort((a, b) => (PROJECT_STATUS_ORDER[a.data.status] ?? 9) - (PROJECT_STATUS_ORDER[b.data.status] ?? 9))
   .slice(0, 3);
 
 const [leadProject, ...otherProjects] = projects;
@@ -19,29 +20,6 @@ const [leadProject, ...otherProjects] = projects;
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 5);
-
-function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
-  if (status === 'Active Lead Scope') return 'accent';
-  if (status === 'Prototype') return 'amber';
-  return 'muted';
-}
-
-function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
-  if (status === 'Accepted') return 'accent';
-  if (status === 'Proposed') return 'amber';
-  if (status === 'Superseded') return 'superseded';
-  return 'muted';
-}
-
-function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
-  if (type === 'adr') return 'ADR';
-  if (type === 'note') return 'Note';
-  return 'Essay';
-}
-
-function formatIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
 ---
 
 <BaseLayout title={`${SITE.name} | ${SITE.role}`} description={SITE.description} fullBleed>

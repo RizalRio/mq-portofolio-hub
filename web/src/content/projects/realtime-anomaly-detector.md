@@ -11,7 +11,7 @@ constraints:
 stack: ["Go (Goroutines)", "gorilla/websocket", "Z-Score Sliding Window", "Vanilla JS + Chart.js"]
 relatedNotes: ["002-sliding-window-zscore-tanpa-ml"]
 repoUrl: "https://github.com/RizalRio/sq-anomaly-detector"
-featured: true
+featured: false
 draft: false
 ---
 

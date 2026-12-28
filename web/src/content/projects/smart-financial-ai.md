@@ -8,7 +8,7 @@ constraints:
   - "Integrasi pemrosesan gambar/OCR terisolasi di backend Python FastAPI"
   - "Skema transaksi dan laporan keuangan konsisten di PostgreSQL dengan validasi Pydantic"
 stack: ["Next.js 14", "Tailwind CSS", "Zustand", "FastAPI", "SQLAlchemy", "PostgreSQL", "Tesseract OCR"]
-relatedNotes: []
+relatedNotes: ["sanitasi-output-llm-dan-ocr-backend"]
 repoUrl: "https://github.com/RizalRio/mq-smart-finacial-py"
 featured: false
 draft: false

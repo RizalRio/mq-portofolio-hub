@@ -4,22 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
 import { GITHUB_PROJECTS } from '../../data/github-projects';
-
-const statusOrder: Record<string, number> = {
-  'Active Lead Scope': 0,
-  'Archived Blueprint': 1,
-  Prototype: 2,
-};
+import { PROJECT_STATUS_ORDER, projectBadgeVariant } from '../../utils/format';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => (statusOrder[a.data.status] ?? 9) - (statusOrder[b.data.status] ?? 9),
+  (a, b) => (PROJECT_STATUS_ORDER[a.data.status] ?? 9) - (PROJECT_STATUS_ORDER[b.data.status] ?? 9),
 );
-
-function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
-  if (status === 'Active Lead Scope') return 'accent';
-  if (status === 'Prototype') return 'amber';
-  return 'muted';
-}
 ---
 
 <BaseLayout
@@ -129,8 +118,7 @@ function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
       </a>
     </div>
     <p class="text-sm sm:text-[0.9375rem] leading-relaxed text-text-muted max-w-[65ch] mb-6">
-      Proyek web dan full-stack publik pilihan di GitHub untuk eksplorasi produk, otomasi alur
-      kerja, dan arsitektur aplikasi.
+      Proyek publik pilihan di GitHub lintas Web, Data/AI, Tools, dan Sistem Pendukung Keputusan.
     </p>
 
     <ul class="divide-y divide-border-subtle border-y border-border-subtle">
@@ -158,7 +146,7 @@ function projectBadgeVariant(status: string): 'accent' | 'muted' | 'amber' {
               </a>
             </div>
             <p class="font-mono text-xs text-text-muted break-all">
-              {item.repo} · {item.year}
+              {item.repo} · {item.category} · {item.year}
             </p>
             <p class="mt-2.5 text-sm leading-relaxed text-text-primary max-w-[65ch]">
               {item.summary}

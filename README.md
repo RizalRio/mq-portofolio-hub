@@ -50,8 +50,10 @@ Tanpa `make`, jalankan perintah `npm --prefix web run <dev|build|preview>`.
 - [Design](docs/DESIGN.md) — Token warna, tipografi, badge status, dan layout halaman
 - [Schema](docs/SCHEMA.md) — Skema Content Collections V1 dan DDL Cloudflare D1 V2
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers Static Assets)
 
+- **Konfigurasi:** [web/wrangler.jsonc](web/wrangler.jsonc) (`name: mq-portofolio-hub`, `assets.directory: ./dist`, `not_found_handling: 404-page`)
+- **Node.js:** `24` (dipin lewat `web/.node-version`)
 - **Root directory:** `web`
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
+- **Deploy command:** `npx wrangler deploy` *(untuk Cloudflare Pages klasik: tanpa Deploy command, cukup isi `Build output directory: dist`)*

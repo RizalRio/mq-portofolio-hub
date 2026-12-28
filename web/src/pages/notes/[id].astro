@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
+import { adrBadgeVariant, noteTypeLabel, formatIsoDate } from '../../utils/format';
 
 export async function getStaticPaths() {
   const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
@@ -34,23 +35,6 @@ const relatedProject = projects.find(
     (note.data.project &&
       project.data.title.toLowerCase().includes(note.data.project.toLowerCase())),
 );
-
-function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
-  if (status === 'Accepted') return 'accent';
-  if (status === 'Proposed') return 'amber';
-  if (status === 'Superseded') return 'superseded';
-  return 'muted';
-}
-
-function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
-  if (type === 'adr') return 'ADR';
-  if (type === 'note') return 'Note';
-  return 'Essay';
-}
-
-function formatIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
 ---
 
 <BaseLayout
@@ -185,34 +169,10 @@ function formatIsoDate(date: Date): string {
 </BaseLayout>
 
 <script>
+  import { copyText } from '../../utils/clipboard';
+
   const statusEl = document.querySelector<HTMLSpanElement>('#code-copy-status');
   const codeBlocks = document.querySelectorAll<HTMLPreElement>('.prose pre');
-
-  async function copyText(text: string): Promise<boolean> {
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        // Fallback below if clipboard API is denied.
-      }
-    }
-
-    try {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(textarea);
-      return ok;
-    } catch {
-      return false;
-    }
-  }
 
   for (const pre of codeBlocks) {
     const wrapper = document.createElement('div');

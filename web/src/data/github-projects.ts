@@ -60,26 +60,6 @@ export const GITHUB_PROJECTS: GithubProject[] = [
     stack: ['PHP 8', 'Slim Framework 4', 'MySQL / MariaDB'],
   },
   {
-    name: 'WebifyLab Portal (Monorepo)',
-    repo: 'mq-webifylab-portal',
-    url: 'https://github.com/RizalRio/mq-webifylab-portal',
-    category: 'Web & Full-Stack',
-    year: '2026',
-    summary:
-      'Portal profil perusahaan startup, katalog produk SaaS, case studies, blog teknis, dan CMS terintegrasi dalam arsitektur monorepo.',
-    stack: ['Next.js', 'Go (Gin/GORM)', 'PostgreSQL', 'Docker'],
-  },
-  {
-    name: 'WebifyLab Posky',
-    repo: 'mq-webifylab-posky',
-    url: 'https://github.com/RizalRio/mq-webifylab-posky',
-    category: 'Web & Full-Stack',
-    year: '2026',
-    summary:
-      'Sistem kasir multi-tenant (barang, jasa, persewaan) dengan worker Python terpisah untuk forecasting Prophet dan AHP supplier scoring.',
-    stack: ['Next.js 16', 'Laravel 11', 'PostgreSQL', 'Redis', 'Python'],
-  },
-  {
     name: 'Task Manager API (Go)',
     repo: 'mq-task-manager-api',
     url: 'https://github.com/RizalRio/mq-task-manager-api',
@@ -98,26 +78,6 @@ export const GITHUB_PROJECTS: GithubProject[] = [
     summary:
       'Antarmuka web modern berbasis Next.js dan Tailwind CSS yang mengonsumsi Task Manager API untuk registrasi, login, dan kelola tugas.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    name: 'Real-Time Anomaly Detector',
-    repo: 'sq-anomaly-detector',
-    url: 'https://github.com/RizalRio/sq-anomaly-detector',
-    category: 'Data & AI',
-    year: '2026',
-    summary:
-      'Sistem streaming data real-time dan deteksi anomali ringan berkinerja tinggi berbasis Golang dan WebSockets.',
-    stack: ['Go', 'WebSockets', 'Streaming Analytics'],
-  },
-  {
-    name: 'DevPulse AI',
-    repo: 'sq-devpulse',
-    url: 'https://github.com/RizalRio/sq-devpulse',
-    category: 'Data & AI',
-    year: '2026',
-    summary:
-      'Analisis aktivitas repositori GitHub API dan generator persona developer berbasis LLM (Gemini) dengan ekspor kartu PNG.',
-    stack: ['FastAPI', 'Python', 'Gemini API', 'Next.js'],
   },
   {
     name: 'Sentiment Analyzer (NLP)',
@@ -148,16 +108,6 @@ export const GITHUB_PROJECTS: GithubProject[] = [
     summary:
       'Alat bantu pembuatan dan pengujian ekspresi reguler berbasis AI untuk mempercepat validasi dan ekstraksi pola teks.',
     stack: ['Python', 'Regex', 'AI Prompting'],
-  },
-  {
-    name: 'SPK Kesiapan Psikologis CPMI',
-    repo: 'tg-spk-kesiapan-psikologis-cpmi',
-    url: 'https://github.com/RizalRio/tg-spk-kesiapan-psikologis-cpmi',
-    category: 'Decision Support / Academic',
-    year: '2026',
-    summary:
-      'SPK web berbasis metode hybrid AHP dan TOPSIS untuk menilai kesiapan psikologis Calon Pekerja Migran Indonesia beserta rekomendasi intervensi.',
-    stack: ['Django 6', 'Python', 'PostgreSQL', 'NumPy', 'Pandas'],
   },
   {
     name: 'Skin Disease Expert System (CF)',

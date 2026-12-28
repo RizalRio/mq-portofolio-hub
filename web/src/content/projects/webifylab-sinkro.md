@@ -9,7 +9,9 @@ constraints:
   - "Desain mobile-first karena mayoritas check-in dan pelaporan dilakukan lewat ponsel"
   - "Target TTFB < 200ms dan penyimpanan selfie di Object Storage (MinIO/R2), bukan database"
 stack: ["Golang (Gin/Fiber)", "Next.js", "PostgreSQL", "MinIO / Cloudflare R2"]
-relatedNotes: []
+relatedNotes:
+  - "003-posky-multi-tenancy-strategy"
+  - "014-tikar-storage-abstraction-redis-streams"
 featured: false
 draft: false
 ---

@@ -11,7 +11,7 @@ constraints:
 stack: ["Python 3.11+", "Django 6", "PostgreSQL", "NumPy & Pandas", "Tailwind CSS v4"]
 relatedNotes: ["hybrid-ahp-topsis-spk-cpmi"]
 repoUrl: "https://github.com/RizalRio/tg-spk-kesiapan-psikologis-cpmi"
-featured: true
+featured: false
 draft: false
 ---
 

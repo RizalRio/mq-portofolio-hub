@@ -3,29 +3,32 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Badge from '../../components/Badge.astro';
 import { SITE } from '../../data/site';
+import { adrBadgeVariant, noteTypeLabel, formatIsoDate } from '../../utils/format';
 
 const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 
-const allTags = Array.from(new Set(notes.flatMap((note) => note.data.tags))).sort();
-
-function adrBadgeVariant(status?: string): 'accent' | 'muted' | 'amber' | 'superseded' {
-  if (status === 'Accepted') return 'accent';
-  if (status === 'Proposed') return 'amber';
-  if (status === 'Superseded') return 'superseded';
-  return 'muted';
+const tagCounts = new Map<string, number>();
+for (const note of notes) {
+  for (const tag of note.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
 }
 
-function noteTypeLabel(type: 'adr' | 'note' | 'essay'): string {
-  if (type === 'adr') return 'ADR';
-  if (type === 'note') return 'Note';
-  return 'Essay';
-}
-
-function formatIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
+const sortedByCount = Array.from(tagCounts.entries()).sort(
+  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+);
+const recurringTags = sortedByCount.filter(([, count]) => count >= 2).map(([tag]) => tag);
+const topTags = (recurringTags.length >= 6 ? recurringTags : sortedByCount.map(([tag]) => tag)).slice(
+  0,
+  10,
+);
+const topTagSet = new Set(topTags);
+const extraTags = sortedByCount
+  .map(([tag]) => tag)
+  .filter((tag) => !topTagSet.has(tag))
+  .sort((a, b) => a.localeCompare(b));
 ---
 
 <BaseLayout
@@ -74,18 +77,40 @@ function formatIsoDate(date: Date): string {
       }
     </div>
 
-    {allTags.length > 0 && (
-      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter berdasarkan tag">
-        {allTags.map((tag) => (
-          <button
-            type="button"
-            data-filter-tag={tag}
-            aria-pressed="false"
-            class="min-h-11 px-2.5 rounded-md border border-border-subtle bg-transparent font-mono text-xs text-text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-accent transition-colors"
-          >
-            #{tag}
-          </button>
-        ))}
+    {topTags.length > 0 && (
+      <div role="group" aria-label="Filter berdasarkan tag">
+        <div class="flex flex-wrap items-center gap-1.5">
+          {topTags.map((tag) => (
+            <button
+              type="button"
+              data-filter-tag={tag}
+              aria-pressed="false"
+              class="min-h-11 px-2.5 rounded-md border border-border-subtle bg-transparent font-mono text-xs text-text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-accent transition-colors"
+            >
+              #{tag}
+            </button>
+          ))}
+        </div>
+
+        {extraTags.length > 0 && (
+          <details id="more-tags-details" class="mt-2">
+            <summary class="min-h-11 inline-flex items-center font-mono text-xs text-text-muted hover:text-accent cursor-pointer select-none">
+              Semua tag (+{extraTags.length})
+            </summary>
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+              {extraTags.map((tag) => (
+                <button
+                  type="button"
+                  data-filter-tag={tag}
+                  aria-pressed="false"
+                  class="min-h-11 px-2.5 rounded-md border border-border-subtle bg-transparent font-mono text-xs text-text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-accent transition-colors"
+                >
+                  #{tag}
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     )}
   </div>
@@ -159,12 +184,20 @@ function formatIsoDate(date: Date): string {
   );
   const emptyState = document.querySelector<HTMLDivElement>('#notes-empty');
   const resetBtn = document.querySelector<HTMLButtonElement>('#notes-reset-btn');
+  const moreTagsDetails = document.querySelector<HTMLDetailsElement>('#more-tags-details');
   const validTypes = new Set(['all', 'adr', 'note', 'essay']);
 
   const params = new URLSearchParams(window.location.search);
   const initialType = params.get('type');
   let activeType = initialType && validTypes.has(initialType) ? initialType : 'all';
   let activeTag = params.get('tag') || '';
+
+  if (activeTag && moreTagsDetails) {
+    const insideMore = Array.from(
+      moreTagsDetails.querySelectorAll<HTMLButtonElement>('button[data-filter-tag]'),
+    ).some((btn) => btn.dataset.filterTag === activeTag);
+    if (insideMore) moreTagsDetails.open = true;
+  }
 
   function applyFilters() {
     let visibleCount = 0;

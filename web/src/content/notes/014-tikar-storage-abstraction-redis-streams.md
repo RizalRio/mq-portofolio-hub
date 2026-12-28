@@ -3,7 +3,7 @@ title: "Abstraksi Storage Lokal, Redis Streams, & Standby Guard"
 type: "adr"
 date: 2026-11-30
 summary: "Mengabstraksikan storage file lewat interface tunggal, mengganti Pub/Sub ke Redis Streams consumer group, dan memisahkan probe liveness/readiness."
-tags: ["go", "storage", "redis", "reliability"]
+tags: ["golang", "storage", "redis", "reliability"]
 project: "Titian Nusantara"
 adrId: "ADR-014"
 adrStatus: "Accepted"
